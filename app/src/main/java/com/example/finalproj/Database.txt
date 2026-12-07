@@ -1,0 +1,13 @@
+This is how the database is going to be structured:
+
+users
+    hsj123
+        username: "user1"
+    ksp139
+        username: "user2"
+
+
+
+Where hsj123 and ksp139 are generated uid that are assigned to the user through firebase auth
+
+AuthModel has helper functions like getUserId() so you can grab it easily to look through the database
