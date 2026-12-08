@@ -6,6 +6,7 @@
     android:padding="24dp"
     android:background="@color/background">
 
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -21,6 +22,13 @@
             android:textSize="26sp"
             android:textStyle="bold"/>
 
+        <ImageButton
+            android:id="@+id/settingsButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/settings_icon"
+            android:background="@android:color/transparent"
+            android:tint="@color/text_primary"/>
     </LinearLayout>
 
     <ImageView

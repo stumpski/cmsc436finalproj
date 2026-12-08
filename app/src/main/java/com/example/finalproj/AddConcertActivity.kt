@@ -67,7 +67,7 @@ class AddConcertActivity : AppCompatActivity() {
             }
 
             // add a concert for this user
-            val concert = Concert.Concert(
+            val concert = Concert(
                 artist = artist,
                 venue = venue,
                 location = location,

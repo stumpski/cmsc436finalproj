@@ -6,6 +6,22 @@ import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.ValueEventListener
 
+/*
+USEFUL FUNCTIONS:
+
+addReview(): Takes in a review and callback. It will take the review passed in a put it in firebase.
+             The callback function passed in should be the code you want to execute if the
+             firebase setValue fails (false) or passes (true)
+
+getReview(): Takes in a reviewId string and a callback function. It will look through the firebase
+             database and place the review queried into the callback functions parameter.
+
+getConcertReviews(): Takes in a concertId and a callback function. The reviews associated with the
+                     concertId are placed into an ArrayList<Review> where they will then be passed into
+                     the callback function.
+
+getUserReviews(): Same concept as getConcertReviews but with a userId instead
+ */
 class ReviewModel {
 
     private val database: DatabaseReference =

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ListView
 import android.widget.TextView
@@ -15,6 +16,7 @@ class ProfileActivity : AppCompatActivity() {
     private val authModel: AuthModel = AuthModel()
     private val concertModel: ConcertModel = ConcertModel()
     private val reviewModel: ReviewModel = ReviewModel()
+    private lateinit var preferencesModel: PreferencesModel
 
     private lateinit var usernameTextView: TextView
     private lateinit var concertCountTextView: TextView
@@ -30,14 +32,22 @@ class ProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profile)
 
+        preferencesModel = PreferencesModel(this)
+
         usernameTextView = findViewById<TextView>(R.id.usernameTextView)
         concertCountTextView = findViewById<TextView>(R.id.concertCountTextView)
         averageRatingTextView = findViewById<TextView>(R.id.averageRatingTextView)
         emptyHistoryTextView = findViewById<TextView>(R.id.emptyHistoryTextView)
         concertHistoryListView = findViewById<ListView>(R.id.concertHistoryListView)
+        settingsButton = findViewById<ImageButton>(R.id.settingsButton)
 
         adapter = ConcertHistoryAdapter(this, history)
         concertHistoryListView.adapter = adapter
+
+        settingsButton.setOnClickListener {
+            val intent: Intent = Intent(this, SettingActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     override fun onResume() {
@@ -109,6 +119,8 @@ class ProfileActivity : AppCompatActivity() {
                         }
                     }
                 }
+                sortConcertHistory()
+
                 concertHistoryListView.visibility = View.VISIBLE
                 adapter.notifyDataSetChanged()
             }
@@ -137,4 +149,23 @@ class ProfileActivity : AppCompatActivity() {
             averageRatingTextView.text = String.format("%.1f", average)
         }
     }
+
+    fun sortConcertHistory() {
+
+        val sort: String = preferencesModel.getDefaultSort()
+
+        if (sort == "Newest") {
+            history.sortByDescending { item: ConcertHistory -> item.concert.date  }
+        }
+        else if (sort == "Oldest") {
+            history.sortBy { item: ConcertHistory -> item.concert.date  }
+        }
+        else if (sort == "Highest Rated") {
+            history.sortByDescending { item: ConcertHistory -> item.review.rating  }
+        }
+        else if (sort == "Lowest Rated") {
+            history.sortBy { item: ConcertHistory -> item.review.rating  }
+        }
+    }
+
 }

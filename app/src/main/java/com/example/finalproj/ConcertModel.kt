@@ -6,30 +6,47 @@ import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.ValueEventListener
 
+/*
+USEFUL FUNCTIONS:
+addConcert(): Takes in a concert and a callback function. This function will take the concert you created
+              and add it to firebase so it is stored. The callback will be the logic you want to execute.
+              For instance, if it returns (true, concertId) you might want to print the concertId
+
+getConcert(): This takes in a concertId and a callback function.
+              It finds the concert with the concertId in firebase and passes it into the callback function
+
+getConcerts(): Takes in a callback function. It will get all the concerts in firebase and pass the
+               arraylist into the callback function.
+
+searchConcerts(): Takes in a string for the search query and callback function.
+                  Not sure if we are going to have search functionality but this checks a query
+                  against the venues and artists of the concerts in firebase
+ */
+
 class ConcertModel {
 
     private val database: DatabaseReference =
         FirebaseDatabase.getInstance().getReference("concerts")
 
-    fun addConcert(concert: Concert, callback: (Boolean) -> Unit) {
-        val id: String? = database.push().key
+    fun addConcert(concert: Concert, callback: (Boolean, String?) -> Unit) {
+        val concertId: String? = database.push().key
 
-        if ( id == null) {
-            callback(false)
+        if ( concertId == null) {
+            callback(false, null)
             return
         }
 
         val newConcert: Concert = Concert(
-            id, concert.artist, concert.venue, concert.location,
+            concertId, concert.artist, concert.venue, concert.location,
             concert.latitude, concert.longitude, concert.date
         )
 
-        database.child(id).setValue(newConcert).addOnCompleteListener { task ->
+        database.child(concertId).setValue(newConcert).addOnCompleteListener { task ->
             if (task.isSuccessful) {
-                callback(true)
+                callback(true, concertId)
             }
             else {
-                callback(false)
+                callback(false, null)
             }
         }
     }

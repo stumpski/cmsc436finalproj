@@ -71,7 +71,7 @@ class WriteReviewActivity : AppCompatActivity() {
             }
 
             // create a review from user input
-            val review = Review.Review(
+            val review = Review(
                 concertId = concertId,
                 userId = userId,
                 rating = ratingBar.rating,

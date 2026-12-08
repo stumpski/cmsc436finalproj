@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-
-    <color name="background">#181820</color>
-    <color name="surface">#24242E</color>
-    <color name="primary">#9B7DE5</color>
+    <color name="white">#FFFFFF</color>
+    <color name="background">#F5F5F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="primary">#7656C5</color>
     <color name="button_background">#7656C5</color>
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#AAAAB5</color>
-    <color name="text_input_border">#41414F</color>
+    <color name="text_primary">#181820</color>
+    <color name="text_secondary">#62626E</color>
+    <color name="text_input_border">#C4C4D0</color>
 </resources>
