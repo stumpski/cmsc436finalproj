@@ -1,0 +1,87 @@
+package com.example.finalproj
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import android.util.Log
+import android.widget.Button
+import android.widget.CalendarView
+import android.widget.EditText
+import android.widget.TextView
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+
+class AddConcertActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_add_concert)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+        // inputs + editable fields
+        val artistInput = findViewById<EditText>(R.id.artistEditText)
+        val venueInput = findViewById<EditText>(R.id.venueEditText)
+        val locationInput = findViewById<EditText>(R.id.locationEditText)
+        val calendar = findViewById<CalendarView>(R.id.concertCalendarView)
+        val dateLabel = findViewById<TextView>(R.id.selectedDateTextView)
+        val saveButton = findViewById<Button>(R.id.saveConcertButton)
+
+        // set up format for date label
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        var selectedDate = dateFormat.format(Date(calendar.date))
+        dateLabel.text = selectedDate
+
+        // handle changing date on calendarview
+        calendar.setOnDateChangeListener { calview, year, month, day ->
+            selectedDate = String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, day)
+            dateLabel.text = selectedDate
+        }
+
+        // handle saving after user input is complete for adding a concert
+        saveButton.setOnClickListener {
+            val artist = artistInput.text.toString().trim()
+            val venue = venueInput.text.toString().trim()
+            val location = locationInput.text.toString().trim()
+
+            if (artist.isBlank()) {
+                artistInput.error = "Enter an artist"
+            }
+            if (venue.isBlank()) {
+                venueInput.error = "Enter a venue"
+            }
+            if (location.isBlank()) {
+                locationInput.error = "Enter a city or location"
+            }
+
+            // do not process if any field is blank
+            if (artist.isBlank() || venue.isBlank() || location.isBlank()) {
+                return@setOnClickListener
+            }
+
+            // add a concert for this user
+            val concert = Concert.Concert(
+                artist = artist,
+                venue = venue,
+                location = location,
+                date = selectedDate
+            )
+            // placeholder to see if it works
+            Log.d("AddConcertActivity", "Form validated: $concert")
+
+            // placeholder to check review writing
+            startActivity(Intent(this, WriteReviewActivity::class.java).apply {
+                putExtra(WriteReviewActivity.EXTRA_CONCERT_ID, "test-concert")
+                putExtra(WriteReviewActivity.EXTRA_CONCERT_TITLE, "$artist · $venue")
+            })
+        }
+
+    }
+}

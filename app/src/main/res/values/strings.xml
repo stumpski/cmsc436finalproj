@@ -1,3 +1,19 @@
 <resources>
     <string name="app_name">finalproj</string>
+    <string name="add_concert_title">Add Concert</string>
+    <string name="concert_artist">Artist</string>
+    <string name="concert_venue">Venue</string>
+    <string name="concert_location">City or location</string>
+    <string name="concert_date">Concert date</string>
+    <string name="concert_date_prompt">Select a date below</string>
+    <string name="save_concert">Save Concert</string>
+    <string name="write_review_title">Write a Review</string>
+    <string name="review_rating_label">Your rating</string>
+    <string name="review_rating_prompt">Tap a star to rate this concert</string>
+    <string name="review_rating_value">%1$d out of %2$d stars</string>
+    <string name="review_comment_hint">How was the show? (optional)</string>
+    <string name="submit_review">Submit Review</string>
+    <string name="review_missing_concert">Open this screen from a concert to write a review.</string>
+    <string name="review_sign_in_required">Sign in to write a review.</string>
+    <string name="review_form_validated">Review form validated.</string>
 </resources>
