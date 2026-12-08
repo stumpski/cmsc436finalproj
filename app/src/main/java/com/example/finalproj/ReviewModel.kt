@@ -35,9 +35,10 @@ class ReviewModel {
             return
         }
 
-        val newReview: Review = Review(
-            id, review.userId,
-            review.concertId, review.rating, review.comment
+        val newReview = Review(
+            reviewId = id, concertId = review.concertId,
+            userId = review.userId, rating = review.rating,
+            comment = review.comment
         )
 
         database.child(id).setValue(newReview).addOnCompleteListener { task ->

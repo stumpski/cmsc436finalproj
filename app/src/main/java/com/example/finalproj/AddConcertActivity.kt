@@ -14,6 +14,7 @@ import android.widget.TextView
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import android.widget.Toast
 
 
 class AddConcertActivity : AppCompatActivity() {
@@ -73,14 +74,22 @@ class AddConcertActivity : AppCompatActivity() {
                 location = location,
                 date = selectedDate
             )
+            // now we must add concert to firebase
+            val concertModel = ConcertModel()
+
+            concertModel.addConcert(concert) { success, concertId ->
+                if (success && concertId != null) {
+                    Log.d("AddConcertActivity", "Saved concert: $concertId")
+                    startActivity(Intent(this, WriteReviewActivity::class.java).apply {
+                        putExtra(WriteReviewActivity.EXTRA_CONCERT_ID, concertId)
+                        putExtra(WriteReviewActivity.EXTRA_CONCERT_TITLE, "$artist · $venue")
+                    })
+                } else {
+                    Toast.makeText(this, "Couldn't save concert", Toast.LENGTH_SHORT).show()
+                }
+            }
             // placeholder to see if it works
             Log.d("AddConcertActivity", "Form validated: $concert")
-
-            // placeholder to check review writing
-            startActivity(Intent(this, WriteReviewActivity::class.java).apply {
-                putExtra(WriteReviewActivity.EXTRA_CONCERT_ID, "test-concert")
-                putExtra(WriteReviewActivity.EXTRA_CONCERT_TITLE, "$artist · $venue")
-            })
         }
 
     }

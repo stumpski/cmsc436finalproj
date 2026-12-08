@@ -77,10 +77,18 @@ class WriteReviewActivity : AppCompatActivity() {
                 rating = ratingBar.rating,
                 comment = commentInput.text.toString().trim()
             )
+            // now we must add the review to firebase and go back to diff screen!
+            val reviewModel = ReviewModel()
 
-            // make sure its working!
-            Log.d("WriteReviewActivity", "Form validated with rating ${review.rating}")
-            Toast.makeText(this, R.string.review_form_validated, Toast.LENGTH_SHORT).show()
+            reviewModel.addReview(review) { success ->
+                if (success) {
+                    Log.d("WriteReviewActivity", "Saved review for concert: $concertId")
+                    Toast.makeText(this, "Review saved.", Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    Toast.makeText(this, "Couldn't save review", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
     }
 }
