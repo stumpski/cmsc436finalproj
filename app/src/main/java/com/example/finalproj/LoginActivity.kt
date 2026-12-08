@@ -16,7 +16,7 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         if (model.isLoggedIn()) {
-            openMainActivity()
+            openHomeScreen()
             return
         }
 
@@ -54,7 +54,7 @@ class LoginActivity : AppCompatActivity() {
 
     private fun openHomeScreen() {
         // REGISTERACTIVITY IS A PLACEHOLDER. IT NEEDS TO BE CHANGED TO THE ACTUAL HOMESCREEN
-        val intent = Intent(this, RegisterActivity::class.java)
+        val intent = Intent(this, ProfileActivity::class.java)
         startActivity(intent)
         finish()
     }
