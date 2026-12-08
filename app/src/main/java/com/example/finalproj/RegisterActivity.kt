@@ -52,7 +52,7 @@ class RegisterActivity : AppCompatActivity() {
 
     private fun openHomeScreen() {
         // LOGINACTIVITY IS A PLACEHOLDER. IT NEEDS TO BE CHANGED TO THE ACTUAL HOMESCREEN
-        val intent = Intent(this, LoginActivity::class.java)
+        val intent = Intent(this, ProfileActivity::class.java)
         startActivity(intent)
         finish()
     }
