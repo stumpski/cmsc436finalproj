@@ -51,8 +51,8 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     private fun openHomeScreen() {
-        // LOGINACTIVITY IS A PLACEHOLDER. IT NEEDS TO BE CHANGED TO THE ACTUAL HOMESCREEN
-        val intent = Intent(this, ProfileActivity::class.java)
+        val intent = Intent(this, HomeActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
         finish()
     }

@@ -77,6 +77,7 @@ class AddConcertActivity : AppCompatActivity() {
             // now we must add concert to firebase
             val concertModel = ConcertModel()
 
+            saveButton.isEnabled = false
             concertModel.addConcert(concert) { success, concertId ->
                 if (success && concertId != null) {
                     Log.d("AddConcertActivity", "Saved concert: $concertId")
@@ -84,7 +85,11 @@ class AddConcertActivity : AppCompatActivity() {
                         putExtra(WriteReviewActivity.EXTRA_CONCERT_ID, concertId)
                         putExtra(WriteReviewActivity.EXTRA_CONCERT_TITLE, "$artist · $venue")
                     })
+                    // Added in so app goes back to home screen after reviewing
+                    finish()
                 } else {
+                    // Makes it so dup concerts wont save while firebase is processing
+                    saveButton.isEnabled = true
                     Toast.makeText(this, "Couldn't save concert", Toast.LENGTH_SHORT).show()
                 }
             }
