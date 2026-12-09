@@ -48,6 +48,9 @@ class ProfileActivity : AppCompatActivity() {
             val intent: Intent = Intent(this, SettingActivity::class.java)
             startActivity(intent)
         }
+        findViewById<ImageButton>(R.id.profileBackButton).setOnClickListener {
+            finish()
+        }
     }
 
     override fun onResume() {

@@ -80,12 +80,15 @@ class WriteReviewActivity : AppCompatActivity() {
             // now we must add the review to firebase and go back to diff screen!
             val reviewModel = ReviewModel()
 
+            submitButton.isEnabled = false
             reviewModel.addReview(review) { success ->
                 if (success) {
                     Log.d("WriteReviewActivity", "Saved review for concert: $concertId")
                     Toast.makeText(this, "Review saved.", Toast.LENGTH_SHORT).show()
                     finish()
                 } else {
+                    // No dup reviews when firebase is loading
+                    submitButton.isEnabled = true
                     Toast.makeText(this, "Couldn't save review", Toast.LENGTH_SHORT).show()
                 }
             }
