@@ -6,8 +6,7 @@
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:padding="14dp"
-    android:background="@drawable/rounded_input"
-    android:clickable="true">
+    android:background="@drawable/rounded_input">
 
     <ImageView
         android:id="@+id/concertImageView"
@@ -61,13 +60,5 @@
             android:progressTint="@color/primary"/>
 
     </LinearLayout>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:text="›"
-        android:textColor="@color/text_secondary"
-        android:textSize="28sp"/>
 
 </LinearLayout>

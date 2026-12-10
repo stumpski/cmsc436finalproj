@@ -92,23 +92,4 @@ class ConcertModel {
         )
     }
 
-    fun searchConcerts(search: String, callback: (ArrayList<Concert>?) -> Unit) {
-        getConcerts ({concerts ->
-            if (concerts == null) {
-                callback(null)
-            }
-            else {
-                val results: ArrayList<Concert> = ArrayList()
-
-                for (concert in concerts) {
-                    if (concert.artist.contains(search, ignoreCase = true) ||
-                        concert.venue.contains(search, ignoreCase = true)) {
-                        results.add(concert)
-                    }
-                }
-
-                callback(results)
-            }
-        })
-    }
 }

@@ -28,43 +28,50 @@ class ReviewModel {
         FirebaseDatabase.getInstance().getReference("reviews")
 
     fun addReview(review: Review, callback: (Boolean) -> Unit) {
-        val id: String? = database.push().key
 
-        if (id == null) {
-            callback(false)
-            return
-        }
+        database.orderByChild("userId")
+            .equalTo(review.userId)
+            .addListenerForSingleValueEvent(object : ValueEventListener {
 
-        val newReview = Review(
-            reviewId = id, concertId = review.concertId,
-            userId = review.userId, rating = review.rating,
-            comment = review.comment
-        )
-
-        database.child(id).setValue(newReview).addOnCompleteListener { task ->
-            if (task.isSuccessful) {
-                callback(true)
-            }
-            else {
-                callback(false)
-            }
-        }
-    }
-
-    fun getReview(id: String, callback: (Review?) -> Unit) {
-        database.child(id).addListenerForSingleValueEvent(
-            object: ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
-                    val review: Review? = snapshot.getValue(Review::class.java)
 
-                    callback(review)
+                    for (child in snapshot.children) {
+                        val existingReview = child.getValue(Review::class.java)
+
+                        if (existingReview?.concertId == review.concertId) {
+                            callback(false)
+                            return
+                        }
+                    }
+
+                    val id: String? = database.push().key
+
+                    if (id == null) {
+                        callback(false)
+                        return
+                    }
+
+                    val newReview = Review(
+                        reviewId = id, concertId = review.concertId,
+                        userId = review.userId, rating = review.rating,
+                        comment = review.comment
+                    )
+
+                    database.child(id).setValue(newReview)
+                        .addOnCompleteListener { task ->
+                            if (task.isSuccessful) {
+                                callback(true)
+                            }
+                            else {
+                                callback(false)
+                            }
+                        }
                 }
 
                 override fun onCancelled(error: DatabaseError) {
-                    callback(null)
+                    callback(false)
                 }
-            }
-        )
+            })
     }
 
     fun getConcertReviews(concertId: String, callback: (ArrayList<Review>?) -> Unit) {
@@ -111,23 +118,6 @@ class ReviewModel {
                     callback(null)
                 }
             })
-    }
-
-    fun deleteReview(id: String, callback: (Boolean) -> Unit) {
-        if (id.isEmpty()) {
-            callback(false)
-            return
-        }
-
-        database.child(id).removeValue()
-            .addOnCompleteListener { task ->
-                if (task.isSuccessful) {
-                    callback(true)
-                }
-                else {
-                    callback(false)
-                }
-            }
     }
 
     fun getAverageRating (concertId: String, callback: (Float?) -> Unit) {

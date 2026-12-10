@@ -52,11 +52,6 @@ class AuthModel {
         auth.signOut()
     }
 
-    // Returns FirebaseUser in case there is a need for accessing variables like uid
-    fun getCurrentUser(): FirebaseUser? {
-        return auth.currentUser
-    }
-
     // Returns the uid of the current user
     fun getUserId(): String? {
         return auth.currentUser?.uid
