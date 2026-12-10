@@ -58,6 +58,7 @@ class WriteReviewActivity : AppCompatActivity() {
         ratingBar.setOnRatingBarChangeListener { bar, rating, bool ->
             val hasRating = rating >= 1f
             submitButton.isEnabled = hasRating
+            // dim if theres no stars selected
             submitButton.alpha = if (hasRating) 1f else 0.55f
             ratingLabel.text = if (hasRating) {
                 getString(R.string.review_rating_value, rating.toInt(), bar.numStars)

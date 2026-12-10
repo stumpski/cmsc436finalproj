@@ -86,7 +86,9 @@ class AddConcertActivity : AppCompatActivity() {
                 if (success && concertId != null) {
                     Log.d("AddConcertActivity", "Saved concert: $concertId")
                     startActivity(Intent(this, WriteReviewActivity::class.java).apply {
+                        // passes id to review so review is attached to concert on firebase
                         putExtra(WriteReviewActivity.EXTRA_CONCERT_ID, concertId)
+                        // displays artist and venue on review page
                         putExtra(WriteReviewActivity.EXTRA_CONCERT_TITLE, "$artist · $venue")
                     })
                     // Added in so app goes back to home screen after reviewing
